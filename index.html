@@ -210,6 +210,19 @@ window.addEventListener('scroll',current,{passive:true});current()
  dlg.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();draw(idx+(e.key==='ArrowLeft'?-1:1))}};
  dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
  dlg.onclose=()=>{clearHint();origin.focus({preventScroll:true})};
+
+ // Keep Word links stable even if the table is reordered.
+ const jobProofs=["國立空中大學", "明新科技大學", "仁德醫護管理專科學校", "中國科技大學", "中華大學", "育達商業科技大學", "國家實驗研究院稽核室", "國立交通大學建築研究所", "國立苗栗高級商業職業學校", "泰林科技股份有限公司", "唐榮鐵工廠股份有限公司機械廠", "仰德高中", "聲寶股份有限公司"];
+ const requestedProof=new URLSearchParams(location.search).get('proof');
+ if(requestedProof && /^[0-9]{3}$/.test(requestedProof)){
+  const org=jobProofs[Number(requestedProof)-1];
+  const btn=Array.from(document.querySelectorAll('#s1 .jobs .workBtn')).find(b=>b.dataset.org===org);
+  if(btn){
+   btn.scrollIntoView({block:'center',behavior:'instant'});
+   btn.focus({preventScroll:true});
+   btn.click();
+  }
+ }
 })();
 </script>
 </body></html>
